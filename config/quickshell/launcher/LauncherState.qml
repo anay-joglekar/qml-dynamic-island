@@ -595,6 +595,36 @@ Singleton {
         }
     }
 
+    // ── App updates (the update button on app rows; scripts/app-updates.py) ──
+    property var appUpdates: ({})             // desktop id -> {pkg, src: repo|aur|flatpak, old, new}
+    property real _updAt: 0
+    property bool _updAgain: false
+    function refreshUpdates() { if (_updProc.running) _updAgain = true; else _updProc.running = true; }
+    function updateOf(item) {
+        if (!item || item.type !== "app") return null;
+        var a = _rawApps.find(x => x.exec === item.exec && x.name === item.name);
+        return a && appUpdates[a.id] ? appUpdates[a.id] : null;
+    }
+    function appUpdate(item) {
+        var u = updateOf(item);
+        if (!u || deleteArmed || deleteCommitting) return;
+        hide();
+        Quickshell.execDetached(["kitty", "--title", "Update " + item.name, "-e", "bash",
+            "__HOME__/hyprshell/scripts/app-update.sh", u.src, u.pkg, item.name]);     // detached: a shell reload must not kill pacman
+    }
+    Process {
+        id: _updProc
+        command: ["python3", "__HOME__/hyprshell/scripts/app-updates.py"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try { root.appUpdates = JSON.parse(text); root._updAt = Date.now(); } catch (e) {}
+                if (root._updAgain) { root._updAgain = false; Qt.callLater(root.refreshUpdates); }
+            }
+        }
+    }
+    Timer { interval: 15000; running: true; onTriggered: root.refreshUpdates() }
+    Timer { interval: 4 * 3600000; running: true; repeat: true; onTriggered: root.refreshUpdates() }
+
     // Load apps 300ms after shell start so the bar renders first
     Timer { interval: 300; running: true; repeat: false; onTriggered: _appLoad.running = true }
 
@@ -969,7 +999,7 @@ Singleton {
         onExited: if (again) { again = false; Qt.callLater(root._fetchWindows); }
     }
     function _fetchWindows() { if (_winFetch.running) _winFetch.again = true; else _winFetch.running = true; }
-    onOpenChanged: { if (open) { _fetchWindows(); _syncRows(); } }
+    onOpenChanged: { if (open) { _fetchWindows(); _syncRows(); if (Date.now() - _updAt > 1800000) refreshUpdates(); } }
     Connections {
         target: Hyprland
         enabled: root.open

@@ -35,6 +35,7 @@
 | Shift + Enter | An app's windows or a tray menu under the row |
 | Delete, then Enter | Uninstall an app, close a window, quit a tray item, remove a clipboard entry |
 | Ctrl + Delete, then Enter | Clear the whole clipboard history |
+| Ctrl + U, or the update button | Update the picked app when one is waiting; repo apps upgrade the whole system. With none waiting it clears the line |
 | Backspace on an empty line | Leave the mode |
 | Esc | Close the open list, then the search |
 

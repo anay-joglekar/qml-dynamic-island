@@ -769,6 +769,7 @@ ShellRoot {
         function toggle()    { if (IslandState.deferForAuth("panel", () => toggle())) return; if (!IslandState.absorbActive) LauncherState.toggle() }
         function show()      { if (IslandState.deferForAuth("panel", () => show())) return; if (!IslandState.absorbActive) LauncherState.show() }
         function hide()      { LauncherState.hide() }
+        function updatesRefresh() { LauncherState.refreshUpdates() }
         function clip()      { if (IslandState.deferForAuth("panel", () => clip())) return; if (!IslandState.absorbActive) LauncherState.showClip() }
         function wallpaper() { if (IslandState.deferForAuth("panel", () => wallpaper())) return; if (!IslandState.absorbActive) LauncherState.showWallpaper() }
         function files()     { if (IslandState.deferForAuth("panel", () => files())) return; if (!IslandState.absorbActive) LauncherState.showFiles() }

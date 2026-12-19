@@ -116,3 +116,10 @@ hl.layer_rule({
     match = { namespace = "qs-glass-demo" },
     ignore_alpha = 0.1,
 })
+
+-- Terminal touchpad scroll: full-screen apps (Claude Code) grab the mouse, so kitty's own multiplier
+-- does nothing there and only this factor counts. It replaces input.touchpad.scroll_factor for these windows.
+hl.window_rule({
+    match = { class = "^(kitty|sys-audit)$" },
+    scroll_touchpad = 0.8,
+})

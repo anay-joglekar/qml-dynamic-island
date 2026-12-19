@@ -202,6 +202,12 @@ Variants {
                 return;
             }
 
+            // Ctrl+U updates the picked app; with no update waiting it clears the line, as ever
+            if (event.key === Qt.Key_U && ctrl && !shift && !alt && LauncherState.updateOf(sel)) {
+                if (!event.isAutoRepeat) LauncherState.appUpdate(sel);
+                event.accepted = true; return;
+            }
+
             // ── choosing a place for the note: Ctrl+O goes back to it, Ctrl+Enter picks the row, folder or file ──
             if (LauncherState.notePick && ctrl && !shift && !alt && (event.key === Qt.Key_O || enter)) {
                 if (!event.isAutoRepeat) { if (enter) LauncherState.notePickRow(sel); else LauncherState.noteBack(); }

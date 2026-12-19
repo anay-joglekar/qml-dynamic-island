@@ -18,6 +18,7 @@ Item {
 
     readonly property color red: "#d9483f"     // the accent, kept to a few places: open folders, picked mode icons, errors
     readonly property int textPx: 13   // shared by the query and every result name
+    function shortVer(v) { return String(v).replace(/^\d+:/, "").replace(/-[^-]*$/, ""); }     // no epoch, no pkgrel
     readonly property int rowH: 22
 
 
@@ -708,7 +709,10 @@ Item {
             readonly property bool stayed: !!LauncherState.deleteFailed && LauncherState.deleteFailed.path === LauncherState.pathToDelete(modelData)
             readonly property bool moveErr: !!modelData.move && LauncherState.moveFailed !== ""
             readonly property bool failed: stayed || moveErr || modelData.type === "note" && selected && NoteState.error !== ""
-            readonly property string sub: stayed ? LauncherState.deleteFailed.text : moveErr ? LauncherState.moveFailed : failed ? NoteState.error : modelData.type === "note" && modelData.isNew ? NoteState.stem : (modelData.sub || "")
+            readonly property var update: LauncherState.updateOf(modelData)
+            // the picked app with an update says what Ctrl+U would do (short: the row cuts off the rest)
+            readonly property string updateText: !update || !selected ? "" : update.src === "repo" ? "Ctrl+U: full system upgrade" : "Ctrl+U: update to " + root.shortVer(update.new)
+            readonly property string sub: stayed ? LauncherState.deleteFailed.text : moveErr ? LauncherState.moveFailed : failed ? NoteState.error : modelData.type === "note" && modelData.isNew ? NoteState.stem : updateText !== "" ? updateText : (modelData.sub || "")
             // its name open for editing (F2), or it is the entry being moved (Ctrl+M): faint where it still is
             readonly property bool renaming: LauncherState.renaming && modelData.type === "file" && modelData.treeKey === LauncherState.renameKey
             readonly property bool carried: !!LauncherState.moving && modelData.type === "file" && modelData.path === LauncherState.moving.path
@@ -932,6 +936,15 @@ Item {
                 size: 12
                 color: Theme.fg2
             }
+            // an update is waiting (the picked row shows it as a button by the delete one)
+            UpdateGlyph {
+                id: updateMark
+                anchors.right: parent.right
+                anchors.rightMargin: 7
+                anchors.verticalCenter: parent.verticalCenter
+                visible: !!drow.update && !rowActions.shown
+                col: Theme.fg2
+            }
             // how many windows the app has open
             Rectangle {
                 id: countBadge
@@ -975,7 +988,7 @@ Item {
             Text {
                 anchors.left: dotSep.right
                 anchors.leftMargin: 6
-                anchors.right: rowActions.shown ? rowActions.left : parent.right
+                anchors.right: rowActions.shown ? rowActions.left : updateMark.visible ? updateMark.left : parent.right
                 anchors.rightMargin: 6
                 anchors.verticalCenter: parent.verticalCenter
                 visible: !!drow.sub
@@ -1053,6 +1066,17 @@ Item {
                     spacing: 3
                     GlyphBtn { codepoint: 0xF058; onClicked: LauncherState.fileRenameCommit() }
                     GlyphBtn { codepoint: 0xF057; onClicked: LauncherState.fileRenameCancel() }
+                }
+                Rectangle {      // update this app (Ctrl+U)
+                    visible: !!drow.update && !drow.renaming && !appActions.armed
+                    width: 18; height: 18; radius: 4
+                    color: updateMa.containsMouse ? Theme.bg3 : "transparent"
+                    UpdateGlyph { anchors.centerIn: parent }
+                    MouseArea {
+                        id: updateMa; anchors.fill: parent; hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: LauncherState.appUpdate(modelData)
+                    }
                 }
                 Item {
                     id: appActions
