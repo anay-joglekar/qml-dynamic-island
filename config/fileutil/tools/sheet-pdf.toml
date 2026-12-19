@@ -1,0 +1,11 @@
+id = "sheet-pdf"
+label = "Spreadsheet to PDF"
+description = "Saves the spreadsheet as a PDF."
+accepts = ["xlsx", "xls", "ods"]
+output = "pdf"
+command = ["soffice", "-env:UserInstallation=file://{profile}", "--headless", "--norestore", "--convert-to", "{output}", "--outdir", "{outdir}", "{in}"]
+
+[requires]
+binary = "soffice"
+package = "libreoffice-fresh"
+repo = "extra"

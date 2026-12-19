@@ -1,0 +1,11 @@
+id = "doc-pdf"
+label = "Document to PDF"
+description = "Saves the document as a PDF. The layout can differ slightly from Word."
+accepts = ["docx", "doc", "odt", "rtf"]
+output = "pdf"
+command = ["soffice", "-env:UserInstallation=file://{profile}", "--headless", "--norestore", "--convert-to", "{output}", "--outdir", "{outdir}", "{in}"]
+
+[requires]
+binary = "soffice"
+package = "libreoffice-fresh"
+repo = "extra"

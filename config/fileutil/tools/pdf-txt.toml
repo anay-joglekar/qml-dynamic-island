@@ -1,0 +1,11 @@
+id = "pdf-txt"
+label = "PDF to text"
+description = "Pulls the text out of the PDF, keeping the layout. Scanned pages come out empty."
+accepts = ["pdf"]
+output = "txt"
+command = ["pdftotext", "-layout", "{in}", "{out}"]
+
+[requires]
+binary = "pdftotext"
+package = "poppler"
+repo = "extra"

@@ -1,0 +1,32 @@
+# Python
+config/gcontrol/venv/
+**/__pycache__/
+*.pyc
+
+# Secrets — Google OAuth (regenerate locally: config/gcontrol/reauth.sh)
+config/gcontrol/client_secret*.json
+config/gcontrol/token-*.json
+
+# Backups / temp / editor cruft
+*.bak
+*.old
+*.orig
+*~
+.vscode/
+.idea/
+
+# Machine-local state (regenerated per machine)
+config/hypr/hyprmod/
+config/hypr/hyprland-gui.conf
+config/fish/fish_variables
+
+# Runtime-mutated user prefs (shell falls back to code defaults)
+config/quickshell/theme-prefs.json
+config/quickshell/wallpaper-prefs.txt
+config/quickshell/launcher-recent.json
+config/quickshell/battery-state.json
+
+# OS
+.DS_Store
+# backups of the Hyprland config, never committed
+*.bak-handy

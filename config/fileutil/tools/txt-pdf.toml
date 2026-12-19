@@ -1,0 +1,11 @@
+id = "txt-pdf"
+label = "Text to PDF"
+description = "Prints the plain text as a PDF."
+accepts = ["txt"]
+output = "pdf"
+command = ["soffice", "-env:UserInstallation=file://{profile}", "--headless", "--norestore", "--convert-to", "{output}", "--outdir", "{outdir}", "{in}"]
+
+[requires]
+binary = "soffice"
+package = "libreoffice-fresh"
+repo = "extra"

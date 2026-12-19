@@ -1,0 +1,11 @@
+id = "img-jpg"
+label = "Image to JPG"
+description = "Saves a JPG. Transparency becomes white; an animation keeps its first frame."
+accepts = ["png", "webp", "bmp", "tiff", "tif", "gif", "heic", "heif", "avif"]
+output = "jpg"
+command = ["magick", "{infmt}:{in}", "-delete", "1--1", "-auto-orient", "-background", "white", "-alpha", "remove", "-alpha", "off", "{out}"]
+
+[requires]
+binary = "magick"
+package = "imagemagick"
+repo = "extra"

@@ -1,0 +1,11 @@
+id = "md-docx"
+label = "Markdown to Word"
+description = "Turns the Markdown into a Word document."
+accepts = ["md", "markdown"]
+output = "docx"
+command = ["soffice", "-env:UserInstallation=file://{profile}", "--headless", "--norestore", "--convert-to", "{output}", "--outdir", "{outdir}", "{in}"]
+
+[requires]
+binary = "soffice"
+package = "libreoffice-fresh"
+repo = "extra"

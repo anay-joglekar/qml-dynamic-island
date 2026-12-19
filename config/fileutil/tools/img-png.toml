@@ -1,0 +1,11 @@
+id = "img-png"
+label = "Image to PNG"
+description = "Saves a PNG. An animation keeps its first frame."
+accepts = ["jpg", "jpeg", "webp", "bmp", "tiff", "tif", "gif", "heic", "heif", "avif"]
+output = "png"
+command = ["magick", "{infmt}:{in}", "-delete", "1--1", "-auto-orient", "{out}"]
+
+[requires]
+binary = "magick"
+package = "imagemagick"
+repo = "extra"

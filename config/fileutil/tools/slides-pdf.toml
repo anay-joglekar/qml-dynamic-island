@@ -1,0 +1,11 @@
+id = "slides-pdf"
+label = "Slides to PDF"
+description = "Saves the presentation as a PDF, one page per slide."
+accepts = ["pptx", "ppt", "odp"]
+output = "pdf"
+command = ["soffice", "-env:UserInstallation=file://{profile}", "--headless", "--norestore", "--convert-to", "{output}", "--outdir", "{outdir}", "{in}"]
+
+[requires]
+binary = "soffice"
+package = "libreoffice-fresh"
+repo = "extra"

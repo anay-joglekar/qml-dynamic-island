@@ -1,0 +1,11 @@
+id = "md-pdf"
+label = "Markdown to PDF"
+description = "Turns the Markdown into a PDF, keeping headings, bold, lists and tables."
+accepts = ["md", "markdown"]
+output = "pdf"
+command = ["soffice", "-env:UserInstallation=file://{profile}", "--headless", "--norestore", "--convert-to", "{output}", "--outdir", "{outdir}", "{in}"]
+
+[requires]
+binary = "soffice"
+package = "libreoffice-fresh"
+repo = "extra"
